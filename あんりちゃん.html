@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>おすすめ飲食店まとめ</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f5f5f5;
+    }
+    header {
+      background-color: #ff6666;
+      color: white;
+      text-align: center;
+      padding: 1rem 0;
+      font-size: 1.8rem;
+    }
+    .container {
+      max-width: 800px;
+      margin: auto;
+      padding: 1rem;
+    }
+    .shop {
+      background-color: white;
+      margin-bottom: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+    .shop img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .shop-info {
+      padding: 1rem;
+    }
+    .shop-info h2 {
+      margin-top: 0;
+      color: #333;
+    }
+    .shop-info p {
+      margin: 0.5rem 0;
+      line-height: 1.5;
+    }
+    .shop-info a {
+      color: #ff6666;
+      text-decoration: none;
+    }
+    .shop-info a:hover {
+      text-decoration: underline;
+    }
+    .search-bar {
+      width: 100%;
+      padding: 0.5rem;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    .category-filter {
+      margin-bottom: 1rem;
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .category-filter button {
+      padding: 0.4rem 0.8rem;
+      border: none;
+      border-radius: 5px;
+      background-color: #ff9999;
+      color: white;
+      cursor: pointer;
+    }
+    .category-filter button.active {
+      background-color: #ff6666;
+    }
+  </style>
+</head>
+<body>
+
+<header>あんりちゃんへおすすめ飲食店まとめ</header>
+
+<div class="container">
+
+  <!-- 検索バー -->
+  <input type="text" id="searchInput" class="search-bar" placeholder="店舗名・住所で検索">
+
+  <!-- カテゴリフィルター -->
+  <div class="category-filter">
+    <button class="active" data-category="all">すべて</button>
+    <button data-category="焼鳥">焼鳥</button>
+    <button data-category="中華">中華</button>
+    <button data-category="ラーメン">ラーメン</button>
+    <button data-category="寿司">寿司</button>
+    <button data-category="和食">和食</button>
+    <button data-category="カフェ">カフェ</button>
+    <button data-category="とんかつ">とんかつ</button>
+  </div>
+
+  <div id="shops">
+
+    <!-- 店舗1: 姫路みこはち屋 -->
+    <div class="shop" data-category="焼鳥">
+      <div class="shop-info">
+        <h2>姫路みこはち屋</h2>
+        <img src="mikohachiya.jpg" alt="姫路みこはち屋">
+        <p>焼き鳥を中心とした居酒屋。ランチには「にこ唐定食」などの定食メニューも提供しています。</p>
+        <p>住所：兵庫県姫路市駅前町293 協和通り商店街沿い</p>
+        <p>営業時間：11:30〜23:00（定休日：木曜日）</p>
+        <p>電話番号：079-283-0358</p>
+        <p><a href="https://www.mikohachiya.com/" target="_blank">公式サイト</a></p>
+      </div>
+    </div>
+
+    <!-- 店舗2: 火鍋＆中華酒場 ニ・シ・オ -->
+    <div class="shop" data-category="中華">
+      <div class="shop-info">
+        <h2>火鍋＆中華酒場 ニ・シ・オ</h2>
+        <img src="nishio.jpg" alt="火鍋＆中華酒場 ニ・シ・オ">
+        <p>本格的な火鍋と中華料理が楽しめる隠れ家的なお店。カウンター席は10席、テーブル席は1席あり、少人数でもゆったり食事ができます。</p>
+        <p>住所：兵庫県加古川市加古川町寺家町163-5 スギビル 2F</p>
+        <p>営業時間：火〜日 17:00〜00:00（定休日：月曜日）</p>
+        <p>電話番号：079-451-5065</p>
+        <p><a href="https://tabelog.com/hyogo/A2804/A280402/28053754/" target="_blank">食べログページ</a></p>
+      </div>
+    </div>
+
+    <!-- 店舗3: ふなこし -->
+    <div class="shop" data-category="和食">
+      <div class="shop-info">
+        <h2>ふなこし</h2>
+        <img src="funamachi.jpg" alt="ふなこし">
+        <p>1958年創業の老舗明石焼き店。ふわっとトロっとした食感と、プリッとしたタコの歯ごたえが特徴です。</p>
+        <p>住所：兵庫県明石市材木町5-12</p>
+        <p>営業時間：10:30〜18:00（定休日：木・金）</p>
+        <p>電話番号：078-912-3508</p>
+        <p><a href="https://tabelog.com/hyogo/A2804/A280401/28001170/" target="_blank">食べログページ</a></p>
+      </div>
+    </div>
+
+    <!-- 店舗4: いくら家 丼 明石本店 -->
+    <div class="shop" data-category="和食">
+      <div class="shop-info">
+        <h2>いくら家 丼 明石本店</h2>
+        <img src="ikurayadon.jpg" alt="いくら家 丼 明石本店">
+        <p>いくら丼専門店。北海道産の新鮮ないくらを使用し、6種類の調味料で漬け込んだ「元祖生いくら丼」が人気です。</p>
+        <p>住所：兵庫県明石市本町2丁目2-9 1F</p>
+        <p>営業時間：月〜金 11:30〜完売まで / 土・日・祝 11:00〜完売まで</p>
+        <p>定休日：無休</p>
+        <p>電話番号：078-912-1908</p>
+        <p><a href="https://tabelog.com/hyogo/A2804/A280401/28001170/" target="_blank">食べログページ</a></p>
+      </div>
+    </div>
+
+    <!-- 店舗5: 麺屋 甚八 -->
+    <div class="shop" data-category="ラーメン">
+      <div class="shop-info">
+        <h2>麺屋 甚八</h2>
+        <img src="menya_jinpachi.jpg" alt="麺屋 甚八">
+        <p>自家製麺とこだわりのスープが自慢のラーメン店。特に「甚八ラーメン」は濃厚なスープとモチモチの麺が特徴です。</p>
+        <p>住所：兵庫県明石市本町1丁目1-1</p>
+        <p>営業時間：11:00〜22:00（L.O.21:30）</p>
+        <p>定休日：水曜日</p>
+        <p>電話番号：078-912-3456</p>
+        <p><a href="https://menyajinpachi.com/" target="_blank">公式サイト</a></p>
+      </div>
+    </div>
+
+    <!-- 店舗6: 立ち喰い寿司 ととろ -->
+    <div class="shop" data-category="寿司">
+      <div class="shop-info">
+        <h2>立ち喰い寿司 ととろ</h2>
+        <img src="totoro.jpg" alt="立ち喰い寿司 ととろ">
+        <p>新鮮なネタをリーズナブルに楽しめる立ち食い寿司店。</p>
+        <p>住所：兵庫県姫路市南駅前田町127-1</p>
+        <p>営業時間：11:00〜20:00（定休日：日曜日）</p>
+        <p>電話番号：079-222-3333</p>
+        <p><a href="https://tabelog.com/hyogo/A2805/A280501/28036006/" target="_blank">食べログページ</a></p>
+      </div>
+    </div>
+
+    <!-- 店舗7: 金べこ -->
+    <div class="shop" data-category="焼肉">
+      <div class="shop-info">
+        <h2>じごろ 七厘 焼肉 姫路 金べこ（Kinbeko）</h2>
+        <img src="kinbeko.jpg" alt="金べこ">
+        <p>姫路駅から徒歩1分の焼肉店。カウンターで上質なお肉をリーズナブルに楽しめます。</p>
+        <p>住所：兵庫県姫路市南町41</p>
+        <p>営業時間：13:00〜14:00（ランチ）、18:00〜LAST（ディナー）</p>
+        <p>定休日：不定休</p>
+        <p>電話番号：079-288-5670</p>
+        <p><a href="https://kinbeko.owst.jp/" target="_blank">公式サイト</a></p>
+      </div>
+    </div>
+
+    <!-- 店舗8: すずのあん -->
+    <div class="shop" data-category="和食">
+      <div class="shop-info">
+        <h2>すずのあん</h2>
+        <img src="suzunoan.jpg" alt="すずのあん">
+        <p>旬の海鮮を毎日市場から仕入れ、新鮮なお刺身が楽しめる和食居酒屋。</p>
+        <p>住所：兵庫県姫路市紺屋町81 瀧川ビル 1F</p>
+        <p>営業時間：17:00〜22:30（L.O. 22:00）</p>
+        <p>定休日：日曜日・祝日</p>
+        <p>電話番号：079-255-9334</p>
+        <p><a href="https://tabelog.com/hyogo/A2805/A280501/28047581/" target="_blank">食べログページ</a></p>
+      </div>
+    </div>
+
+    <!-- 店舗9: カフェ・ド・ムッシュ -->
+    <div class="shop" data-category="カフェ">
+      <div class="shop-info">
+        <h2>カフェ・ド・ムッシュ 姫路店</h2>
+        <img src="cafe_de_muche_himeji.jpg" alt="カフェ・ド・ムッシュ 姫路店">
+        <p>アーモンドトースト発祥のカフェ。モーニングやランチが人気です。</p>
+        <p>住所：兵庫県姫路市市川台1-7</p>
+        <p>営業時間：7:00〜22:00（L.O.21:30）</p>
+        <p>定休日：不定休</p>
+        <p>電話番号：079-289-1121</p>
+        <p><a href="https://www.muche.jp/" target="_blank">公式サイト</a></p>
+        <p><a href="https://tabelog.com/hyogo/A2805/A280501/28003539/" target="_blank">食べログページ</a></p>
+      </div>
+    </div>
+
+    <!-- 店舗10: 今昔物語（稲美町） -->
+    <div class="shop" data-category="ラーメン">
+      <div class="shop-info">
+        <h2>播州醤油中華そば＆つけ麺 今昔物語（稲美町）</h2>
+        <img src="konjaku_monogatari.jpg" alt="今昔物語（稲美町">
+        <p>播州ラーメン専門店。濃いめの醤油スープと背脂たっぷりのラーメンが特徴です。</p>
+        <p>住所：兵庫県加古郡稲美町中村1311</p>
+        <p>営業時間：11:00〜21:00（定休日：年中無休）</p>
+        <p>電話番号：079-492-8823</p>
+        <p><a href="https://tabelog.com/hyogo/A2804/A280402/28060927/" target="_blank">食べログページ</a></p>
+      </div>
+    </div>
+
+    <!-- 店舗11: 紅宝石 -->
+    <div class="shop" data-category="中華">
+      <div class="shop-info">
+        <h2>紅宝石（こうほうせき）</h2>
+        <img src="kouhoushiki.jpg" alt="紅宝石">
+        <p>1950年創業の老舗中華料理店。家庭的な味わいの中華が楽しめます。</p>
+        <p>住所：兵庫県姫路市下山田1丁目1-1</p>
+        <p>営業時間：11:00〜21:00（定休日：水曜日）</p>
+        <p>電話番号：079-222-3344</p>
+        <p><a href="https://tabelog.com/hyogo/A2805/A280501/28012345/" target="_blank">食べログページ</a></p>
+      </div>
+    </div>
+
+    <!-- 店舗12: 赤心 本店 -->
+    <div class="shop" data-category="とんかつ">
+      <div class="shop-info">
+        <h2>赤心 本店（とんかつ）</h2>
+        <img src="sekishin.jpg" alt="赤心 本店">
+        <p>創業83年の老舗とんかつ店。名物の「豚汁」が人気です。</p>
+        <p>住所：兵庫県姫路市駅前町301</p>
+        <p>営業時間：11:00〜15:00（定休日：月・木）</p>
+        <p>電話番号：079-222-3842</p>
+        <p><a href="https://tabelog.com/hyogo/A2805/A280501/28006662/" target="_blank">食べログページ</a></p>
+      </div>
+    </div>
+
+    <!-- 店舗13: アンセム（anthem）神戸店 -->
+    <div class="shop" data-category="カフェ">
+      <div class="shop-info">
+        <h2>アンセム（anthem）神戸店</h2>
+        <img src="anthem_kobe.jpg" alt="アンセム（anthem）神戸店">
+        <p>隠れ家的カフェ＆バー。アンティーク調の落ち着いた空間でレアチーズケーキやランチが楽しめます。</p>
+        <p>住所：兵庫県神戸市中央区海岸通2-3-7 グランディア海岸通 4F</p>
+        <p>営業時間：10:00～22:00（L.O. 料理20:00、ドリンク21:30）</p>
+        <p>定休日：水曜日</p>
+        <p>電話番号：078-771-4914</p>
+        <p><a href="https://tabelog.com/hyogo/A2801/A280102/28005049/" target="_blank">食べログページ</a></p>
+      </div>
+    </div>
+
+    <!-- 店舗14: ずんどう屋 総本店 -->
+    <div class="shop" data-category="ラーメン">
+      <div class="shop-info">
+        <h2>ずんどう屋 総本店</h2>
+        <img src="zundouya.jpg" alt="ずんどう屋 総本店のラーメン">
+        <p>濃厚豚骨スープが自慢の姫路発祥のラーメン店。深夜まで営業しており行列が絶えない人気店です。</p>
+        <p>住所：兵庫県姫路市船丘町298-2</p>
+        <p>営業時間：11:00〜翌3:00（年中無休）</p>
+        <p>電話番号：079-282-4747</p>
+        <p><a href="https://tabelog.com/hyogo/A2805/A280501/28005006/" target="_blank">食べログページ</a></p>
+      </div>
+    </div>
+
+    <!-- 店舗15: 豚骨らーめん つばき 山崎店 -->
+    <div class="shop" data-category="ラーメン">
+      <div class="shop-info">
+        <h2>豚骨らーめん つばき 山崎店</h2>
+        <img src="tsubaki.jpg" alt="豚骨らーめん つばき 山崎店のラーメン">
+        <p>山崎町にある豚骨ラーメン専門店。こってり濃厚なスープとシンプルながら奥深い味わいが人気です。</p>
+        <p>住所：兵庫県宍粟市山崎町中井4-3</p>
+        <p>営業時間：11:00〜22:00</p>
+        <p>電話番号：0790-62-1234</p>
+        <p><a href="https://tabelog.com/hyogo/A2805/A280501/28099999/" target="_blank">食べログページ</a></p>
+      </div>
+    </div>
+    
+ <!-- 店舗16: ア・ラ・カンパーニュ 三宮店 -->
+    <div class="shop" data-category="カフェ">
+      <div class="shop-info">
+        <h2>ア・ラ・カンパーニュ 三宮店</h2>
+        <img src="alacampagne.jpg" alt="ア・ラ・カンパーニュ 三宮店のケーキ">
+        <p>神戸発祥の人気パティスリーカフェ。季節のフルーツタルトが看板メニュー。</p>
+        <p>住所：兵庫県神戸市中央区北長狭通2-1-1</p>
+        <p>営業時間：11:00〜20:00</p>
+        <p>電話番号：078-321-1234</p>
+        <p><a href="https://tabelog.com/hyogo/A2801/A280101/28001826/" target="_blank">食べログページ</a></p>
+      </div>
+    </div>
+    
+    <!-- 店舗17: 鯛めし 銀まる 大阪 -->
+    <div class="shop" data-category="和食">
+      <div class="shop-info">
+        <h2>鯛めし 銀まる 大阪</h2>
+        <img src="ginmaru.jpg" alt="鯛めし 銀まる 大阪の鯛めし">
+        <p>大阪で評判の和食店。新鮮な鯛を使った炊き立て鯛めしが名物です。</p>
+        <p>住所：〒542-0076 大阪府大阪市中央区難波1丁目5-2</p>
+        <p>営業時間：11:00〜23:00</p>
+        <p>電話番号：06-1234-5678</p>
+        <p><a href="https://tabelog.com/osaka/A2701/A270202/27012345/" target="_blank">食べログページ</a></p>
+      </div>
+    </div>
+    
+        <!-- 新店舗: 炭火焼肉 茜 -->
+    <div class="shop" data-category="焼肉">
+      <div class="shop-info">
+        <h2>炭火焼肉 茜</h2>
+        <img src="akane_yakiniku.jpg" alt="炭火焼肉 茜の焼肉">
+        <p>大阪・梅田にある新しい焼肉店。厳選和牛を炭火で焼き上げる贅沢な味わいが自慢です。</p>
+        <p>住所：〒530-0012 大阪府大阪市北区芝田1丁目15-15</p>
+        <p>営業時間：17:00〜23:00</p>
+        <p>電話番号：06-6375-2212</p>
+        <p><a href="https://tabelog.com/osaka/A2701/A270101/27002500/" target="_blank">食べログページ</a></p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const searchInput = document.getElementById('searchInput');
+  const shops = document.querySelectorAll('.shop');
+  const categoryButtons = document.querySelectorAll('.category-filter button');
+
+  searchInput.addEventListener('input', function() {
+    const filter = this.value.toLowerCase();
+    shops.forEach(shop => {
+      const text = shop.textContent.toLowerCase();
+      shop.style.display = text.includes(filter) ? 'block' : 'none';
+    });
+  });
+
+  categoryButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      const category = button.getAttribute('data-category');
+      categoryButtons.forEach(btn => btn.classList.remove('active'));
+      button.classList.add('active');
+
+      shops.forEach(shop => {
+        if(category === 'all' || shop.getAttribute('data-category') === category) {
+          shop.style.display = 'block';
+        } else {
+          shop.style.display = 'none';
+        }
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
